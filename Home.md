@@ -18,7 +18,7 @@ contract Certifier {
     event Revoked(address indexed who);
 
     /// Inspection function to check whether a particular account `_who` is certified.
-    /// Returns `true` if it is.
+    /// Returns `true` iff it is.
     function certified(address _who) constant returns (bool);
 
     /// Inspection function to return the metadata of key `_field` on the certification
