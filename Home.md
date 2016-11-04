@@ -1,6 +1,6 @@
 ## SMS Verification
 
-This is the proof-of-concept demonstration infrastructure for Parity's identity certification component. This provides user certifications, variously known as badges, flair and certificates. Through an on-chain registrar contract, certifiers may each be inspected by the Parity Wallet or the Parity Identity Information Service.
+This is the proof-of-concept demonstration infrastructure for Parity's identity certification component. It provides user certifications, variously known as badges, flair and certificates. Through an on-chain registrar contract, certifiers may each be inspected by the Parity Wallet or the Parity Identity Information Service.
 
 This particular demonstration provides a proof-of-unique-phone-number service using an SMS gateway, allowing a user to pay a small fee to receive an SMS which provides the correct response to get their identity certified. A hash of the standard form phone-number is kept in the contract to ensure that the user cannot use the same number twice.
 
@@ -13,11 +13,12 @@ contract Certifier {
     /// Called when a new account `who` is confirmed as certified with this contract.
     event Confirmed(address indexed who);
 
-    /// Called when a new account `who` has a previous certification with this contract annulled.
+    /// Called when a new account `who` has a previous certification with this 
+    /// contract annulled.
     event Revoked(address indexed who);
 
     /// Inspection function to check whether a particular account `_who` is certified.
-    /// Returns `true` iff it is.
+    /// Returns `true` if it is.
     function certified(address _who) constant returns (bool);
 
     /// Inspection function to return the metadata of key `_field` on the certification
